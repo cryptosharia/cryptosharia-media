@@ -21,7 +21,7 @@ import {
     VERIFIED_ACADEMY_VISIBILITY_DEFAULT
 } from '$lib/academy-visibility.js';
 
-const API_BASE_URL = (publicEnv.PUBLIC_CS_API_URL || 'https://api.cryptosharia.id').replace(/\/$/, '');
+const API_BASE_URL = (privateEnv.CS_API_INTERNAL_URL || publicEnv.PUBLIC_CS_API_URL || 'https://api.cryptosharia.id').replace(/\/$/, '');
 
 type ApiError = { message: string; status: number; details?: unknown };
 type ApiResult<T> = {

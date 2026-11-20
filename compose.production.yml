@@ -26,6 +26,8 @@ services:
       # Public frontend variables
       - PUBLIC_APP_URL=${PUBLIC_APP_URL:-https://www.cryptosharia.id}
       - PUBLIC_CS_API_URL=${PUBLIC_CS_API_URL:-https://api.cryptosharia.id}
+      # Private server-to-server address for staging on cryptosharia_proxy
+      - CS_API_INTERNAL_URL=${CS_API_INTERNAL_URL:-}
       - PUBLIC_USE_MOCK_API=${PUBLIC_USE_MOCK_API:-false}
       # Private server runtime API secret (NEVER baked into image)
       - CS_API_KEY=${CS_API_KEY}

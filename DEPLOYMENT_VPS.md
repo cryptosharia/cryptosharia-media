@@ -75,7 +75,7 @@ docker network create cryptosharia_proxy
 3. Buka menu **Stacks** -> klik **Add stack**.
 4. Beri nama stack: `cryptosharia-media`.
 5. Pada pilihan **Build method**, pilih **Web editor** atau **Repository**:
-   - Jika menggunakan **Web editor**: salin isi dari `compose.production.yml`.
+   - Jika menggunakan **Web editor**: salin isi dari `compose.production.yml`. For VPS staging, configure `CS_API_INTERNAL_URL=http://cryptosharia-api-staging:3000` and keep `PUBLIC_CS_API_URL=https://api.cryptosharia.id`.
    - Jika menggunakan **Repository**: arahkan ke branch `feat/vps-migration` (atau `main` setelah merge) dan tentukan compose path `compose.production.yml`.
 6. Di bagian **Environment variables**, tambahkan variabel berikut:
 
@@ -98,7 +98,7 @@ docker network create cryptosharia_proxy
 1. Buka dashboard Nginx Proxy Manager (`http://IP_VPS:81`).
 2. Masuk ke menu **Proxy Hosts** -> klik **Add Proxy Host**.
 3. **Tab Details**:
-   - **Domain Names**: `www.cryptosharia.id`, `cryptosharia.id`, `portal.cryptosharia.id`, `profile.cryptosharia.id`, `media.cryptosharia.id`
+   - **Domain Names**: `www.cryptosharia.id` **only**; the portal redirect and other apps have their own hosts
    - **Scheme**: `http`
    - **Forward Hostname / IP**: `cryptosharia_media` *(nama container di network cryptosharia_proxy)*
    - **Forward Port**: `3000`
