@@ -1,8 +1,9 @@
 import type { Handle } from '@sveltejs/kit';
 import { getMe, refreshSession } from '$lib/api';
 
-function legacyTarget(url: URL) {
-    const hostname = url.hostname.toLowerCase();
+function legacyTarget(url: URL, hostHeader?: string | null) {
+    const rawHost = hostHeader ? hostHeader.split(':')[0].trim() : url.hostname;
+    const hostname = rawHost.toLowerCase();
     const query = url.search;
 
     if (hostname === 'cryptosharia.id') return `https://www.cryptosharia.id${url.pathname}${query}`;
@@ -52,7 +53,8 @@ function legacyTarget(url: URL) {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
-    const target = legacyTarget(event.url);
+    const hostHeader = event.request.headers.get('x-forwarded-host') || event.request.headers.get('host');
+    const target = legacyTarget(event.url, hostHeader);
     if (target) return new Response(null, { status: 308, headers: { location: target } });
 
     const token = event.cookies.get('access_token');

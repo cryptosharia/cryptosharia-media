@@ -149,12 +149,18 @@ function paginatedResult<T>(result: ApiResult<T[]>, params: { page?: number; lim
 
     const page = params.page ?? 1;
     const limit = params.limit ?? 20;
-    const total = result.response.totalItems ?? result.data.data.length;
+    const rawData = result.data.data as unknown;
+    const items = Array.isArray(rawData)
+        ? rawData
+        : Array.isArray((rawData as { items?: unknown })?.items)
+          ? (rawData as { items: T[] }).items
+          : [];
+    const total = result.response.totalItems ?? (rawData as { pagination?: { total?: number } })?.pagination?.total ?? items.length;
     return {
         ...result,
         data: {
             ...result.data,
-            data: { items: result.data.data, pagination: { total, page, limit, totalPages: Math.ceil(total / limit) } }
+            data: { items, pagination: { total, page, limit, totalPages: Math.ceil(total / limit) } }
         }
     } as ApiResult<PaginatedData<T>>;
 }

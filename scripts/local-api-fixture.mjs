@@ -191,7 +191,7 @@ const server = http.createServer(async (request, response) => {
         return success(response, quotes);
     }
 
-    if (request.method === 'GET' && url.pathname === '/tokens') {
+    if (request.method === 'GET' && (url.pathname === '/tokens' || url.pathname === '/cryptoassets')) {
         const statuses = csv(url.searchParams, 'statuses');
         const shariaStatuses = csv(url.searchParams, 'shariaStatuses');
         const search = (url.searchParams.get('search') || '').toLowerCase();
@@ -203,10 +203,18 @@ const server = http.createServer(async (request, response) => {
         return success(response, paginate(filtered, url.searchParams));
     }
 
-    if (request.method === 'GET' && url.pathname.startsWith('/tokens/')) {
-        const key = decodeURIComponent(url.pathname.slice('/tokens/'.length));
+    if (request.method === 'GET' && (url.pathname.startsWith('/tokens/') || url.pathname.startsWith('/cryptoassets/'))) {
+        const key = decodeURIComponent(url.pathname.replace(/^\/(?:tokens|cryptoassets)\//, ''));
         const token = tokens.find((item) => item.slug === key || item.id === key);
         return token ? success(response, token) : failure(response, 404, 'Token lokal tidak ditemukan.');
+    }
+
+    if (request.method === 'GET' && (url.pathname === '/public/site-settings/academy' || url.pathname === '/site-settings/academy')) {
+        return success(response, {
+            academyPromotionEnabled: true,
+            academyNavbarEnabled: true,
+            academyHomepageSectionEnabled: true
+        });
     }
 
     if (request.method === 'POST' && url.pathname === '/messages') {

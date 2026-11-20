@@ -1,0 +1,60 @@
+# Production Docker Compose for Portainer CE on Hostinger VPS
+# Project: CryptoSharia Media
+# Network: cryptosharia_proxy (shared with Nginx Proxy Manager)
+
+services:
+  cryptosharia-media:
+    image: ${IMAGE_REGISTRY:-ghcr.io/cryptosharia/cryptosharia-media}:${IMAGE_TAG:-latest}
+    container_name: cryptosharia_media
+    restart: unless-stopped
+
+    # Connect to the external proxy network shared with Nginx Proxy Manager
+    # Do NOT map ports to host to prevent direct unproxied access
+    networks:
+      - cryptosharia_proxy
+
+    # Environment variables supplied at runtime by Portainer stack / .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      # Trust Nginx Proxy Manager forwarded headers
+      - ADDRESS_HEADER=x-forwarded-for
+      - XFF_DEPTH=1
+      # Canonical origin for SvelteKit CSRF verification
+      - ORIGIN=${ORIGIN:-https://www.cryptosharia.id}
+      # Public frontend variables
+      - PUBLIC_APP_URL=${PUBLIC_APP_URL:-https://www.cryptosharia.id}
+      - PUBLIC_CS_API_URL=${PUBLIC_CS_API_URL:-https://api.cryptosharia.id}
+      - PUBLIC_USE_MOCK_API=${PUBLIC_USE_MOCK_API:-false}
+      # Private server runtime API secret (NEVER baked into image)
+      - CS_API_KEY=${CS_API_KEY}
+
+    # Sensible resource constraints for VPS stability
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1024M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+    # Standardized logging with automatic rotation
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Container healthcheck monitoring internal endpoint
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  cryptosharia_proxy:
+    external: true
