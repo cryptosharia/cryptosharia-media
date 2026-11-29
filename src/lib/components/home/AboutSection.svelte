@@ -7,10 +7,9 @@
     <div class="container about-layout">
         <a class="about-copy panel-link" href="/tentang-kami" use:reveal aria-labelledby="tentang-ringkas">
             <p class="section-label">Tentang CryptoSharia</p>
-            <h2 id="tentang-ringkas">Mempertemukan riset aset digital dengan prinsip keuangan Islam.</h2>
+            <h2 id="tentang-ringkas">Menghubungkan inovasi aset digital dengan prinsip keuangan Islam.</h2>
             <p>
-                CryptoSharia membantu masyarakat memahami aset digital melalui edukasi, riset pasar,
-                dan analisis syariah yang mudah diakses.
+                PT Kripto Syariah Indonesia (CryptoSharia) menghadirkan edukasi praktis, screening kehalalan koin yang transparan, dan komunitas Muslim beranggotakan 10.000+ orang.
             </p>
             <span class="panel-cta">Kenali CryptoSharia <span class="cta-arrow" aria-hidden="true">→</span></span>
         </a>

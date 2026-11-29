@@ -96,7 +96,7 @@
         </div>
 
         <div class="footer-bottom">
-            <span>© {new Date().getFullYear()} CryptoSharia.</span>
+            <span>© 2025 - {new Date().getFullYear()} PT Kripto Syariah Indonesia (CryptoSharia).</span>
             <span>Seluruh hak cipta dilindungi.</span>
         </div>
     </div>

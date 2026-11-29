@@ -1,31 +1,122 @@
+import dps02Img from '$lib/assets/v9/management/dps-02.png';
+
 export type TeamExpertise = { title: string; description: string };
 export type TeamMember = {
-    id: string;
-    slug?: string | null;
-    name: string;
-    credentials?: string | null;
-    role: string;
-    image: string;
-    imageUrl?: string | null;
-    description: string;
-    focus: string;
-    contribution?: string | null;
-    joined?: string | null;
-    expertise: TeamExpertise[];
-    orderIndex?: number;
-    isActive?: boolean;
+	id: string;
+	slug?: string | null;
+	name: string;
+	credentials?: string | null;
+	role: string;
+	image: string;
+	imageUrl?: string | null;
+	description: string;
+	focus: string;
+	contribution?: string | null;
+	joined?: string | null;
+	expertise: TeamExpertise[];
+	orderIndex?: number;
+	isActive?: boolean;
 };
 
 export const TEAM_MEMBERS: TeamMember[] = [
- { id:'devin', name:'Ust. Devin Halim Wijaya', credentials:'B.B.A., M.Sc.', role:'Board of Commissioners', image:'/team/board-devin-halim-wijaya.webp', description:'Mendukung penguatan perspektif syariah CryptoSharia melalui kajian fikih muamalah, fatwa aset kripto, dan screening aset digital.', focus:'Fikih Muamalah & Screening Syariah', contribution:'Pemateri MasterClass CryptoSharia 2026 pada sesi Fikih Muamalah & Fatwa Crypto serta Screening Koin & Bedah Kasus.', expertise:[{title:'Fikih Muamalah',description:'Prinsip transaksi dalam Islam'},{title:'Fatwa Crypto',description:'Kajian hukum aset digital'},{title:'Screening Syariah',description:'Penilaian aset dari aspek syariah'},{title:'Aset Digital',description:'Kajian produk dan transaksi crypto'}] },
- { id:'laksamana', name:'Ust. Tengku Muhammad Laksamana Lelawangsa', credentials:'S.Kom., Lc.', role:'Board of Commissioners', image:'/team/board-muhammad-laksamana-lelawangsa.webp', description:'Pendakwah dan edukator syariah yang membahas penerapan hukum Islam pada transaksi keuangan modern, termasuk forex, futures, dan aset kripto.', focus:'Fikih Muamalah & Hukum Transaksi Modern', contribution:'Pemateri webinar CryptoSharia mengenai hukum Forex, Futures, dan Crypto dalam Islam.', expertise:[{title:'Fikih Muamalah',description:'Hukum transaksi dalam Islam'},{title:'Forex & Futures',description:'Kajian dari perspektif syariah'},{title:'Aset Kripto',description:'Hukum aset digital dalam Islam'},{title:'Dakwah & Edukasi',description:'Penyampaian literasi hukum Islam'}] },
- { id:'ali', name:'Ust. Ali Hasan Bawazier', role:'Board of Commissioners', image:'/team/board-ali-hasan-bawazier.webp', description:'Berperan dalam pembinaan nilai dan edukasi syariah di lingkungan CryptoSharia serta komunitas CryptoSharia Forum.', focus:'Pembinaan & Edukasi Syariah', contribution:'Terlibat dalam Crypto Syariah Series 2025 sebagai Pembina CryptoSharia Forum.', expertise:[{title:'Pembinaan Syariah',description:'Pembinaan nilai dan prinsip syariah'},{title:'Edukasi Islam',description:'Literasi dan pembinaan komunitas'}] },
- { id:'dea', name:'Dea Saka Kurnia Putra', role:'Board of Commissioners', image:'/team/board-dea-saka-kurnia-putra.webp', description:'Founder Asosiasi Aset Kripto Syariah Indonesia (AKSI) yang aktif membahas blockchain, Web3, smart contract, dan penerapan teknologi terdesentralisasi.', focus:'Blockchain & Web3', contribution:'Pembicara talkshow Blockchain Frontier pada NUSHAFEST 2025.', expertise:[{title:'Blockchain',description:'Teknologi dan implementasi blockchain'},{title:'Web3',description:'Ekosistem internet terdesentralisasi'},{title:'Smart Contract',description:'Aplikasi berbasis blockchain'},{title:'Infrastruktur Digital',description:'Implementasi teknologi blockchain'}] },
- { id:'sholahuddin', name:'Sholahuddin Al Ayyubi', role:'Chief Executive Officer', image:'/team/ceo-sholahuddin-al-ayyubi.webp', description:'Memimpin arah perusahaan, pengembangan kemitraan, dan pengambilan keputusan strategis CryptoSharia.', focus:'Strategi Perusahaan & Partnership', contribution:'Pemateri MasterClass CryptoSharia 2026 untuk topik Peta Industri Crypto & Web3.', expertise:[{title:'Strategi',description:'Arah dan prioritas perusahaan'},{title:'Leadership',description:'Kepemimpinan organisasi'},{title:'Partnership',description:'Pengembangan kemitraan strategis'},{title:'Crypto & Web3',description:'Pemetaan industri aset digital'}] },
- { id:'ghalib', name:'Ghalib Ammar Ahsan', role:'Chief Operating Officer', image:'/team/coo-ghalib-ammar-ahsan.webp', description:'Mengawal operasional dan koordinasi program agar strategi CryptoSharia dapat dieksekusi secara terstruktur.', focus:'Operasional & Koordinasi Program', contribution:'Ketua Pelaksana Nusantara Sharia Finance Festival (NUSHAFEST) 2025.', expertise:[{title:'Operasional',description:'Pelaksanaan aktivitas organisasi'},{title:'Koordinasi Program',description:'Sinkronisasi pelaksanaan kegiatan'},{title:'Pelaksanaan Event',description:'Koordinasi program dan kegiatan'}] },
- { id:'haidar', name:'Habibullah Haidar Al Atsary', role:'Chief Financial Officer', image:'/team/cfo-habibullah-haidar-al-atsary.webp', description:'Mengelola fungsi keuangan CryptoSharia, mulai dari arus kas dan anggaran hingga pelaporan dan evaluasi kinerja finansial.', focus:'Finance & Financial Control', expertise:[{title:'Cashflow',description:'Pengelolaan arus kas'},{title:'Budgeting',description:'Perencanaan dan kontrol anggaran'},{title:'Laporan Keuangan',description:'Penyusunan laporan finansial'},{title:'Evaluasi Profit',description:'Evaluasi performa finansial'}] },
- { id:'fikri', name:'Muhammad Fikri Alfarizi', role:'Chief Syariah Business Officer', image:'/team/csbo-muhammad-fikri-alfarizi.webp', description:'Memimpin fungsi bisnis syariah CryptoSharia, meliputi analisis, screening aset, dan standardisasi kepatuhan syariah.', focus:'Analisis & Kepatuhan Syariah', contribution:'Menjalankan fungsi analisis syariah di PT Kripto Syariah Indonesia.', joined:'25 Mei 2025', expertise:[{title:'Analisis Syariah',description:'Analisis aktivitas dan produk'},{title:'Screening Koin',description:'Penilaian kepatuhan aset'},{title:'Fikih Muamalah',description:'Landasan transaksi syariah'},{title:'Sharia Compliance',description:'Standardisasi kepatuhan syariah'}] },
- { id:'bintang', name:'Bintang Fajar Ramadhan', role:'Chief Analytics Officer', image:'/team/cao-bintang-fajar-ramadhan.webp', description:'Memimpin fungsi analytics dengan fokus pada riset pasar dan proyek, analisis teknikal dan fundamental, manajemen risiko, serta portofolio.', focus:'Market & Crypto Analytics', contribution:'Terlibat sebagai pengisi materi analisis dalam roadmap edukasi CryptoSharia.', expertise:[{title:'Technical Analysis',description:'Analisis teknikal dan market structure'},{title:'Fundamental',description:'Riset fundamental dan narasi'},{title:'Risk Management',description:'Pengelolaan risiko investasi'},{title:'Portfolio Management',description:'Pengelolaan portofolio'}] },
- { id:'rifatul', name:"Rif'atul Widaad Khotibin Tamhid", role:'Chief Marketing Officer', image:'/team/cmo-rifatul-widaad-khotibin-tamhid.webp', description:'Memimpin marketing dan media melalui pengembangan konten, branding, strategi kanal, dan pertumbuhan platform digital CryptoSharia.', focus:'Branding, Media & Marketing', expertise:[{title:'Creative Content',description:'Pengembangan konten digital'},{title:'Branding',description:'Pengembangan identitas brand'},{title:'Strategi Media',description:'Strategi distribusi dan kanal'},{title:'Platform Digital',description:'Pengembangan kanal digital'}] },
- { id:'axellyo', name:'Mokhamad Axellyo Ghani Adam', role:'Chief Communication Officer', image:'/team/cco-mokhamad-axellyo-ghani-adam.webp', description:'Memimpin komunikasi dan engagement komunitas, termasuk pengelolaan interaksi anggota serta pelaksanaan aktivitas komunitas CryptoSharia.', focus:'Communication & Community Engagement', contribution:'Terlibat sebagai PIC kegiatan komunitas dan pengelolaan engagement grup CryptoSharia.', expertise:[{title:'Komunikasi',description:'Komunikasi dengan komunitas'},{title:'Community Engagement',description:'Aktivasi dan interaksi anggota'},{title:'Aktivitas Komunitas',description:'Pelaksanaan kegiatan komunitas'}] }
+	{
+		id: 'devin',
+		name: 'Ust. Devin Halim Wijaya',
+		credentials: 'B.B.A., M.Sc.',
+		role: 'Dewan Pengawas Syariah',
+		image: '/team/board-devin-halim-wijaya.webp',
+		description:
+			'Alumni Imam Muhammad ibn Saud Islamic University (B.B.A.); Master of Islamic Banking and Finance, IIUM Malaysia. Bersertifikasi standar global AAOIFI dan Dewan Pengawas Syariah (DPS) dari MUI.',
+		focus: 'Pengawasan Kepatuhan Syariah & Riset Fundamental Aset Digital',
+		expertise: [
+			{ title: 'AAOIFI', description: 'Bersertifikasi standar global AAOIFI' },
+			{ title: 'DPS MUI', description: 'Dewan Pengawas Syariah (DPS) dari MUI' },
+			{ title: 'Web3 Muamalah', description: 'Sharia Advisor dan praktisi muamalah kontemporer di ekosistem Web3' }
+		]
+	},
+	{
+		id: 'izzuddin',
+		name: 'Dr. KH. Izzuddin Edi Siswanto',
+		credentials: 'Lc.',
+		role: 'Dewan Pengawas Syariah',
+		image: dps02Img,
+		description:
+			'Ph.D. University of Malaya; Master of Islamic Studies, National University of Malaysia; Lc Islamic University of Madinah. Bersertifikasi DPS MUI, anggota DSN MUI, dan Ahli Syariah Pasar Modal (ASPM) OJK.',
+		focus: 'Pengawasan Kepatuhan Syariah & Pasar Modal Syariah',
+		expertise: [
+			{ title: 'DSN & DPS MUI', description: 'Bersertifikasi DPS MUI dan anggota DSN MUI' },
+			{ title: 'ASPM OJK', description: 'Ahli Syariah Pasar Modal (ASPM) OJK' },
+			{ title: 'Financial Market', description: 'Berpengalaman di saham syariah dan kripto' }
+		]
+	},
+	{
+		id: 'sholahuddin',
+		name: 'Sholahuddin Al Ayyubi',
+		credentials: 'B.B.A.',
+		role: 'Chief Executive Officer',
+		image: '/team/ceo-sholahuddin-al-ayyubi.webp',
+		description:
+			'Memimpin arah perusahaan, membangun kemitraan strategis, dan menjaga hubungan dengan investor.',
+		focus: 'Visi, strategi & kemitraan',
+		expertise: [
+			{ title: 'Certified WMI · CTA · AWPS', description: 'Sertifikasi pasar modal & perencanaan syariah' },
+			{ title: 'Certified Coach (ICF)', description: 'Kepemimpinan dan pengembangan organisasi' }
+		]
+	},
+	{
+		id: 'ghalib',
+		name: 'Ghalib Ammar Ahsan',
+		credentials: 'B.B.A.',
+		role: 'Chief Sharia Business Officer',
+		image: '/team/coo-ghalib-ammar-ahsan.webp',
+		description:
+			'Menyusun materi edukasi syariah dan memimpin penilaian kehalalan koin bersama DPS.',
+		focus: 'Edukasi syariah & screening koin',
+		expertise: [
+			{ title: 'AWPS · CSFT', description: 'Perencanaan keuangan syariah' },
+			{ title: 'Dai MUI', description: 'Dai Muda Jawa Barat · Standarisasi Dai MUI Pusat' }
+		]
+	},
+	{
+		id: 'bintang',
+		name: 'Bintang Fajar Ramadhan',
+		credentials: 'B.B.A.',
+		role: 'Chief Analyst and Research Officer',
+		image: '/team/cao-bintang-fajar-ramadhan.webp',
+		description:
+			'Menganalisis pergerakan pasar dan menyusun riset serta metrik penilaian aset digital.',
+		focus: 'Analisis & riset pasar kripto',
+		expertise: [
+			{ title: 'Trader Kripto Profesional', description: 'Aktif sejak 2023' },
+			{ title: 'Kandidat CFA', description: 'Riset dan metrik penilaian aset digital' }
+		]
+	},
+	{
+		id: 'rifatul',
+		name: "Rif'atul Widaad Khotibin Tamhid",
+		credentials: 'B.B.A.',
+		role: 'Chief Marketing Officer',
+		image: '/team/cmo-rifatul-widaad-khotibin-tamhid.webp',
+		description:
+			'Merancang strategi pemasaran digital, kampanye, dan penguatan brand CryptoSharia.',
+		focus: 'Pemasaran & branding',
+		expertise: [
+			{ title: 'Media & Komunikasi', description: 'Eks Ketua Divisi Media & Komunikasi KSEI AkSES LIPIA' },
+			{ title: 'Community Media', description: 'Founder Magelang Bertauhid & Pesantren Sunnah.com' }
+		]
+	},
+	{
+		id: 'axellyo',
+		name: 'Mokhamad Axellyo Ghani Adam',
+		credentials: 'B.B.A.',
+		role: 'Chief Community Officer',
+		image: '/team/cco-mokhamad-axellyo-ghani-adam.webp',
+		description:
+			'Membangun, menggerakkan, dan menjaga keaktifan komunitas di seluruh platform.',
+		focus: 'Komunitas & engagement',
+		expertise: [
+			{ title: 'Web3 Specialist', description: 'Web3 Specialist Certification (Avalanche)' },
+			{ title: 'Web3 Ecosystem', description: 'Elevating Web3 Journey (FEB UI)' }
+		]
+	}
 ];
