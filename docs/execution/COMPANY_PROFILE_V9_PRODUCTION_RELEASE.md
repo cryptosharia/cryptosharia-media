@@ -140,7 +140,7 @@ Scan for `Ali Hasan`, `Dea Saka`, `Board of Commissioners`, `placehold.co`, `lor
 
 ## 8. Remaining limitations and pre-existing issues
 
-1. **Academy links return HTTP 402 (pre-existing, not introduced by this release).** `PUBLIC_ACADEMY_URL` is not set in `media.env`, so `src/lib/config.ts` falls back to `https://cryptosharia-learning.vercel.app`, which currently responds 402. The same links were present in the baseline. `https://academy.cryptosharia.id` responds 200. Suggested fix, which needs separate authorization: add `PUBLIC_ACADEMY_URL=https://academy.cryptosharia.id` to `private/media.env` and recreate `media`.
+1. **Resolved 2026-11-29 22:28 UTC by [ACADEMY_URL_HOTFIX_20261130.md](ACADEMY_URL_HOTFIX_20261130.md).** Original finding: **Academy links return HTTP 402 (pre-existing, not introduced by this release).** `PUBLIC_ACADEMY_URL` is not set in `media.env`, so `src/lib/config.ts` falls back to `https://cryptosharia-learning.vercel.app`, which currently responds 402. The same links were present in the baseline. `https://academy.cryptosharia.id` responds 200. Suggested fix, which needs separate authorization: add `PUBLIC_ACADEMY_URL=https://academy.cryptosharia.id` to `private/media.env` and recreate `media`.
 2. LinkedIn returns 403 to automated clients (normal bot blocking).
 3. Unidentified partner logo 07 stays unpublished pending stakeholder identification.
 4. The `/aktivitas/[slug]` detail routes (API-backed) are unchanged; v9 activity cards are static and do not link to them.

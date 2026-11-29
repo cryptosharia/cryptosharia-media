@@ -29,6 +29,7 @@ services:
       # Private server-to-server address for staging on cryptosharia_proxy
       - CS_API_INTERNAL_URL=${CS_API_INTERNAL_URL:-}
       - PUBLIC_USE_MOCK_API=${PUBLIC_USE_MOCK_API:-false}
+      - PUBLIC_ACADEMY_URL=${PUBLIC_ACADEMY_URL:-https://academy.cryptosharia.id}
       # Private server runtime API secret (NEVER baked into image)
       - CS_API_KEY=${CS_API_KEY}
 
