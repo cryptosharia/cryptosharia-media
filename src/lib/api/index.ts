@@ -10,6 +10,7 @@ export {
     refreshSession,
     signOut,
     getMe,
+    getTeamMember,
     getTeamMembers
 } from './client';
 export { getAcademyVisibility } from './client';

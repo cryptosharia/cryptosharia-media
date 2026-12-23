@@ -1,12 +1,27 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { sendMessage } from '$lib/api';
+import { getTeamMember, sendMessage } from '$lib/api';
 import type { Actions, PageServerLoad } from './$types';
 
-// Company Profile v9 content is static (src/lib/data/company-profile-v9.ts); the page
-// no longer fetches API activities/team, so they are not serialized into the HTML.
-export const load: PageServerLoad = async ({ url }) => ({
-    messageSent: url.searchParams.get('pesan') === 'terkirim'
-});
+// This profile is managed in Unified Admin. Use its ID so slug edits keep working.
+const CEO_MEMBER_ID = 'd552aa8b-b1ef-4ead-8c2d-2e5432ca8156';
+
+export const load: PageServerLoad = async ({ url, setHeaders }) => {
+    setHeaders({ 'cache-control': 'no-store' });
+
+    const result = await getTeamMember(CEO_MEMBER_ID);
+    const member = result.data?.data;
+    const ceo = member?.isActive
+        ? {
+            name: [member.name, member.credentials].filter(Boolean).join(', '),
+            role: member.role,
+            focus: member.focus,
+            description: member.description,
+            image: member.image || member.imageUrl || null
+        }
+        : null;
+
+    return { ceo, messageSent: url.searchParams.get('pesan') === 'terkirim' };
+};
 
 function readField(form: FormData, key: string) {
     const value = form.get(key);
