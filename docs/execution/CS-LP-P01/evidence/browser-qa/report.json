@@ -1,0 +1,485 @@
+{
+ "base": "http://127.0.0.1:4330",
+ "when": "2026-12-23T10:48:30.712Z",
+ "runs": [
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 320,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 375,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 390,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 430,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 768,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 1024,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 1440,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "light",
+   "width": 1920,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 320,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 375,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 390,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 430,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 768,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 1024,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 1440,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "chromium",
+   "theme": "dark",
+   "width": 1920,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 320,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 375,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 390,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 430,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 768,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 1024,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 1440,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "light",
+   "width": 1920,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 320,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 375,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 390,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 430,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 768,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 1024,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 1440,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "firefox",
+   "theme": "dark",
+   "width": 1920,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 320,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 375,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 390,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 430,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 768,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 1024,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 1440,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "light",
+   "width": 1920,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 320,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 375,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 390,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 430,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 768,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 1024,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 1440,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  },
+  {
+   "browser": "webkit",
+   "theme": "dark",
+   "width": 1920,
+   "status": 200,
+   "overflow": 0,
+   "clipped": [],
+   "errors": []
+  }
+ ],
+ "failures": [],
+ "links": [
+  {
+   "text": "Join Grup WA",
+   "href": "https://chat.whatsapp.com/BSWj1DcOStzLO7febGEVtq"
+  },
+  {
+   "text": "Buka Discord",
+   "href": "https://discord.gg/raBFJtB4ja"
+  },
+  {
+   "text": "Cek Screening Koin Halal Haram",
+   "href": "https://t.me/cryptosharia_bot"
+  },
+  {
+   "text": "Beli Produk-produk Kami",
+   "href": "https://lynk.id/cryptosharia/"
+  },
+  {
+   "text": "IG Instagram Sorotan visual, edukasi singkat, dan dokumentasi kegiatan.",
+   "href": "https://www.instagram.com/cryptosharia"
+  },
+  {
+   "text": "YT YouTube Video edukasi, diskusi, dan dokumentasi program.",
+   "href": "https://www.youtube.com/@cryptosharia"
+  },
+  {
+   "text": "TG Telegram Pembaruan ringkas dan pengumuman kanal resmi.",
+   "href": "https://t.me/cryptosharia"
+  },
+  {
+   "text": "X X Percakapan dan pembaruan singkat dari CryptoSharia.",
+   "href": "https://x.com/cryptosharia_"
+  },
+  {
+   "text": "IN LinkedIn Informasi organisasi, kolaborasi, dan perkembangan profesional.",
+   "href": "https://www.linkedin.com/company/cryptosharia"
+  },
+  {
+   "text": "FB Facebook Publikasi dan informasi komunitas CryptoSharia.",
+   "href": "https://www.facebook.com/cryptosharia"
+  },
+  {
+   "text": "Lihat Informasi Premium",
+   "href": "https://berbagi.link/cryptosharia"
+  }
+ ]
+}
