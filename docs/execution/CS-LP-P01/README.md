@@ -77,7 +77,7 @@ Image `prod-5dd71dd` is retained. The rollback was not exercised.
 
 ## 9. Open items
 
-- PR 19 is not merged. A later release built from the release branch without it would revert these links.
+- Later releases must be built from `release/company-profile-v9-20261129` (which receives PR 19) or a descendant, or these links revert. `main` does not contain this change.
 - `profile.cryptosharia.id` (separate app, `cryptosharia-profile`) still carries the old invite. Not changed.
 - Not tested on a physical phone; mobile results come from browser viewport emulation.
 
