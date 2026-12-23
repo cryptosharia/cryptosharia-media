@@ -264,5 +264,12 @@ export function getTeamMembers(params: { search?: string; isActive?: boolean } =
     return apiRequest<import('$lib/team').TeamMember[]>('/team-members', { query: params });
 }
 
+export function getTeamMember(id: string) {
+    return apiRequest<import('$lib/team').TeamMember>(`/team-members/${encodeURIComponent(id)}`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(2500)
+    });
+}
+
 export { API_BASE_URL };
 

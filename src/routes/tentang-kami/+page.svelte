@@ -243,20 +243,26 @@
         <div class="mgmt-group">
             <h3 class="mgmt-subtitle">Tim Eksekutif</h3>
             <div class="exec-grid">
-                {#each EXECUTIVE_TEAM_V9 as member, i (member.code)}
-                    <article class="exec-card" class:exec-ceo={i === 0}>
-                        <div class="exec-top">
-                            <img src={member.image} alt={member.name} loading="lazy" decoding="async" />
-                            <span class="exec-badge">{member.code}</span>
-                            <h4>{member.name}</h4>
-                            <p class="exec-role">{member.role}</p>
-                        </div>
-                        <div class="exec-body">
-                            <p class="mgmt-focus">{member.focus}</p>
-                            <p class="exec-desc">{member.description}</p>
-                            <p class="exec-creds">{member.credentials}</p>
-                        </div>
-                    </article>
+                {#each EXECUTIVE_TEAM_V9 as profile (profile.code)}
+                    {@const isCeo = profile.code === 'CEO'}
+                    {@const member = isCeo ? data.ceo : profile}
+                    {#if member}
+                        <article class="exec-card" class:exec-ceo={isCeo}>
+                            <div class="exec-top">
+                                {#if member.image}
+                                    <img src={member.image} alt={member.name} loading="lazy" decoding="async" />
+                                {/if}
+                                <span class="exec-badge">{profile.code}</span>
+                                <h4>{member.name}</h4>
+                                <p class="exec-role">{member.role}</p>
+                            </div>
+                            <div class="exec-body">
+                                <p class="mgmt-focus">{member.focus}</p>
+                                <p class="exec-desc">{member.description}</p>
+                                <p class="exec-creds">{profile.credentials}</p>
+                            </div>
+                        </article>
+                    {/if}
                 {/each}
             </div>
         </div>

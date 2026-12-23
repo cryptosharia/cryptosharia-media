@@ -125,7 +125,7 @@
                         href={COMMUNITY_LINKS.whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
-                    >Gabung WhatsApp <span aria-hidden="true">↗</span></a>
+                    >Join Grup WA <span aria-hidden="true">↗</span></a>
                 </article>
 
                 <article class="community-join-card" use:reveal={{ delay: 90, distance: 18 }}>
@@ -142,6 +142,38 @@
                         target="_blank"
                         rel="noopener noreferrer"
                     >Buka Discord <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="community-join-card" use:reveal={{ distance: 18 }}>
+                    <div class="community-card-topline">
+                        <span class="community-mark" aria-hidden="true">TG</span>
+                        <span class="community-priority">Bot Telegram</span>
+                    </div>
+                    <p class="community-kind">Telegram</p>
+                    <h3>Screening Koin</h3>
+                    <p>Akses screening koin melalui bot Telegram CryptoSharia.</p>
+                    <a
+                        class="button button-secondary"
+                        href={COMMUNITY_LINKS.screeningBot}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Cek Screening Koin Halal Haram <span aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="community-join-card" use:reveal={{ delay: 90, distance: 18 }}>
+                    <div class="community-card-topline">
+                        <span class="community-mark" aria-hidden="true">PR</span>
+                        <span class="community-priority">Toko resmi</span>
+                    </div>
+                    <p class="community-kind">Lynk.id</p>
+                    <h3>Produk CryptoSharia</h3>
+                    <p>Jelajahi produk-produk CryptoSharia.</p>
+                    <a
+                        class="button button-secondary"
+                        href={COMMUNITY_LINKS.products}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Beli Produk-produk Kami <span aria-hidden="true">↗</span></a>
                 </article>
             </div>
 
@@ -261,7 +293,8 @@
     .community-priority { color: var(--muted); font-size: .7rem; font-weight: 650; }
     .community-join-card h3 { margin: 10px 0 6px; font-size: 1.35rem; letter-spacing: -.025em; }
     .community-join-card > p:not(.community-kind) { max-width: 430px; margin: 0; color: var(--muted); }
-    .community-join-card .button { width: fit-content; margin-top: auto; padding-inline: 14px; }
+    .community-join-card .button { width: fit-content; max-width: 100%; margin-top: auto; padding-inline: 14px; text-align: center; }
+    .community-join-card > p:not(.community-kind) { margin-bottom: 22px; }
 
     .community-channels { margin-top: clamp(64px, 9vw, 104px); }
     .channel-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(22px, 4vw, 52px); border-top: 1px solid var(--border-control); }
@@ -308,6 +341,7 @@
         .proof-grid li, .proof-grid li:nth-child(even) { padding: 19px 0 20px; border-left: 0; }
         .proof-index { margin-bottom: 10px; }
         .community-join-card { min-height: 0; padding: 20px; }
+        .community-join-card > p:not(.community-kind) { margin-bottom: 0; }
         .community-join-card .button, .community-premium .button { width: 100%; margin-top: 24px; }
         .community-channels { margin-top: 64px; }
         .channel-row { min-height: 92px; padding-inline: 6px; }

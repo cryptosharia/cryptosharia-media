@@ -40,7 +40,9 @@ export const EDUCATION_CATEGORIES = [
 ] as const;
 
 export const COMMUNITY_LINKS = {
-    whatsapp: 'https://chat.whatsapp.com/EkyYn2gmXVN7tspbMvz6fx',
+    whatsapp: 'https://chat.whatsapp.com/BSWj1DcOStzLO7febGEVtq',
+    screeningBot: 'https://t.me/cryptosharia_bot',
+    products: 'https://lynk.id/cryptosharia/',
     discord: 'https://discord.gg/raBFJtB4ja',
     premium: 'https://berbagi.link/cryptosharia'
 } as const;
