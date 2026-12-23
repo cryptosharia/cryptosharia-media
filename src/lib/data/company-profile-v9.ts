@@ -5,6 +5,7 @@ import doc3Img from '$lib/assets/v9/about/documentation-03.png';
 import pillarMediaImg from '$lib/assets/v9/pillars/media-edukasi.jpeg';
 import pillarScreeningImg from '$lib/assets/v9/pillars/screening-koin.jpeg';
 import pillarKomunitasImg from '$lib/assets/v9/pillars/komunitas.jpeg';
+import { COMMUNITY_LINKS } from '$lib/config';
 
 import dps02Img from '$lib/assets/v9/management/dps-02.png';
 
@@ -429,9 +430,9 @@ export const MEDIA_CHANNELS_V9 = [
 	{
 		name: 'WhatsApp Group',
 		handle: 'Komunitas gratis',
-		href: 'https://chat.whatsapp.com/EkyYn2gmXVN7tspbMvz6fx'
+		href: COMMUNITY_LINKS.whatsapp
 	},
-	{ name: 'Telegram Bot', handle: '@cryptosharia_bot', href: 'https://t.me/cryptosharia_bot' },
+	{ name: 'Telegram Bot', handle: '@cryptosharia_bot', href: COMMUNITY_LINKS.screeningBot },
 	{ name: 'Discord Server', handle: 'Diskusi komunitas', href: 'https://discord.gg/raBFJtB4ja' }
 ] as const;
 
