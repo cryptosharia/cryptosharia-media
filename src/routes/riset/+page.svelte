@@ -9,15 +9,15 @@
 
 <Seo
     title="Riset — CryptoSharia"
-    description="Arsip riset CryptoSharia yang tetap tersedia untuk menjaga akses ke publikasi sebelumnya."
+    description="Publikasi riset CryptoSharia tentang aset kripto dari perspektif syariah."
     canonicalPath={`/riset${data.pagination.page > 1 ? `?page=${data.pagination.page}` : ''}`}
 />
 
 <main id="main-content" class="site-main">
     <header class="container page-hero compact">
-        <p class="eyebrow">Arsip</p>
+        <p class="eyebrow">Riset</p>
         <h1>Riset CryptoSharia</h1>
-        <p>Publikasi riset terdahulu tetap tersedia meski tidak ditampilkan sebagai menu utama Phase 1.</p>
+        <p>Baca publikasi riset kami untuk memahami aset kripto lebih mendalam dari perspektif syariah.</p>
     </header>
     <section class="container section-sm">
         {#if data.posts.length}
