@@ -4,7 +4,7 @@
     import { theme, type Theme } from '$lib/stores/theme';
     import { tick } from 'svelte';
 
-    let { newsCategories, educationCategories, showAcademy = true }: { newsCategories: ReadonlyArray<{ label: string; slug: string }>; educationCategories: ReadonlyArray<{ label: string; slug: string }>; showAcademy?: boolean } = $props();
+    let { showAcademy = true }: { showAcademy?: boolean } = $props();
 
     const DESKTOP_BREAKPOINT = 1020;
     const themes: Theme[] = ['light', 'dark', 'system'];
@@ -25,12 +25,6 @@
 
     const isActive = (path: string) =>
         path === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(path);
-
-    const isCategoryActive = (path: string, category: string) =>
-        page.url.pathname === path && page.url.searchParams.get('kategori') === category;
-
-    const isSectionIndex = (path: string) =>
-        page.url.pathname === path && !page.url.searchParams.get('kategori');
 
     const isAnchorActive = (path: string, hash: string, defaultAnchor = false) =>
         page.url.pathname === path &&
@@ -204,73 +198,29 @@
                 onclick={() => closeDesktopDropdown()}>Beranda</a
             >
 
-            <div
-                class="nav-dropdown"
-                class:open={activeDropdown === 'berita'}
-                role="group"
-                onmouseenter={() => openDesktopDropdown('berita')}
-                onmouseleave={() => closeDesktopDropdownOnLeave('berita')}
+            <a
+                class="nav-link"
+                class:active={isActive('/berita')}
+                href="/berita"
+                aria-current={isActive('/berita') ? 'page' : undefined}
+                onclick={() => closeDesktopDropdown()}>Berita</a
             >
-                <a
-                    class="nav-summary"
-                    class:active={isActive('/berita')}
-                    href="/berita"
-                    aria-current={isActive('/berita') ? 'page' : undefined}
-                    onclick={() => closeDesktopDropdown()}
-                >
-                    <span>Berita</span>
-                    <svg class="summary-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="m4 6 4 4 4-4" />
-                    </svg>
-                </a>
-                <div
-                    id="desktop-berita-menu"
-                    class="nav-dropdown-menu"
-                    hidden={activeDropdown !== 'berita'}
-                >
-                    {#each newsCategories as category (category.slug)}
-                        <a
-                            href={`/berita?kategori=${category.slug}`}
-                            aria-current={isCategoryActive('/berita', category.slug) ? 'page' : undefined}
-                            onclick={() => closeDesktopDropdown()}>{category.label}</a
-                        >
-                    {/each}
-                </div>
-            </div>
 
-            <div
-                class="nav-dropdown"
-                class:open={activeDropdown === 'edukasi'}
-                role="group"
-                onmouseenter={() => openDesktopDropdown('edukasi')}
-                onmouseleave={() => closeDesktopDropdownOnLeave('edukasi')}
+            <a
+                class="nav-link"
+                class:active={isActive('/edukasi')}
+                href="/edukasi"
+                aria-current={isActive('/edukasi') ? 'page' : undefined}
+                onclick={() => closeDesktopDropdown()}>Edukasi</a
             >
-                <a
-                    class="nav-summary"
-                    class:active={isActive('/edukasi')}
-                    href="/edukasi"
-                    aria-current={isActive('/edukasi') ? 'page' : undefined}
-                    onclick={() => closeDesktopDropdown()}
-                >
-                    <span>Edukasi</span>
-                    <svg class="summary-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="m4 6 4 4 4-4" />
-                    </svg>
-                </a>
-                <div
-                    id="desktop-edukasi-menu"
-                    class="nav-dropdown-menu"
-                    hidden={activeDropdown !== 'edukasi'}
-                >
-                    {#each educationCategories as category (category.slug)}
-                        <a
-                            href={`/edukasi?kategori=${category.slug}`}
-                            aria-current={isCategoryActive('/edukasi', category.slug) ? 'page' : undefined}
-                            onclick={() => closeDesktopDropdown()}>{category.label}</a
-                        >
-                    {/each}
-                </div>
-            </div>
+
+            <a
+                class="nav-link"
+                class:active={isActive('/riset')}
+                href="/riset"
+                aria-current={isActive('/riset') ? 'page' : undefined}
+                onclick={() => closeDesktopDropdown()}>Riset</a
+            >
 
             {#if showAcademy}
             <a
@@ -291,7 +241,6 @@
                 onclick={() => closeDesktopDropdown()}>Screening Coin</a
             >
 
-            <a class="nav-link side-link" class:active={isActive('/riset')} href="/riset" aria-current={isActive('/riset') ? 'page' : undefined}>Riset</a>
             <a class="nav-link side-link" class:active={isActive('/komunitas')} href="/komunitas#premium" aria-current={isActive('/komunitas') ? 'page' : undefined}>Premium</a>
 
             <div
@@ -458,75 +407,29 @@
                 onclick={handleMobileNavigate}>Beranda</a
             >
 
-            <div class="mobile-group">
-                <button
-                    class="mobile-group-trigger"
-                    class:active={isActive('/berita')}
-                    class:open={mobileDropdown === 'berita'}
-                    type="button"
-                    aria-expanded={mobileDropdown === 'berita'}
-                    aria-controls="mobile-berita-menu"
-                    onclick={() => toggleMobileDropdown('berita')}
-                >
-                    <span>Berita</span>
-                    <svg class="mobile-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="m4 6 4 4 4-4" />
-                    </svg>
-                </button>
-                <div
-                    id="mobile-berita-menu"
-                    class="mobile-submenu"
-                    hidden={mobileDropdown !== 'berita'}
-                >
-                    <a
-                        href="/berita"
-                        aria-current={isSectionIndex('/berita') ? 'page' : undefined}
-                        onclick={handleMobileNavigate}>Semua Berita</a
-                    >
-                    {#each newsCategories as category (category.slug)}
-                        <a
-                            href={`/berita?kategori=${category.slug}`}
-                            aria-current={isCategoryActive('/berita', category.slug) ? 'page' : undefined}
-                            onclick={handleMobileNavigate}>{category.label}</a
-                        >
-                    {/each}
-                </div>
-            </div>
+            <a
+                class="mobile-primary-link"
+                class:active={isActive('/berita')}
+                href="/berita"
+                aria-current={isActive('/berita') ? 'page' : undefined}
+                onclick={handleMobileNavigate}>Berita</a
+            >
 
-            <div class="mobile-group">
-                <button
-                    class="mobile-group-trigger"
-                    class:active={isActive('/edukasi')}
-                    class:open={mobileDropdown === 'edukasi'}
-                    type="button"
-                    aria-expanded={mobileDropdown === 'edukasi'}
-                    aria-controls="mobile-edukasi-menu"
-                    onclick={() => toggleMobileDropdown('edukasi')}
-                >
-                    <span>Edukasi</span>
-                    <svg class="mobile-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="m4 6 4 4 4-4" />
-                    </svg>
-                </button>
-                <div
-                    id="mobile-edukasi-menu"
-                    class="mobile-submenu"
-                    hidden={mobileDropdown !== 'edukasi'}
-                >
-                    <a
-                        href="/edukasi"
-                        aria-current={isSectionIndex('/edukasi') ? 'page' : undefined}
-                        onclick={handleMobileNavigate}>Semua Edukasi</a
-                    >
-                    {#each educationCategories as category (category.slug)}
-                        <a
-                            href={`/edukasi?kategori=${category.slug}`}
-                            aria-current={isCategoryActive('/edukasi', category.slug) ? 'page' : undefined}
-                            onclick={handleMobileNavigate}>{category.label}</a
-                        >
-                    {/each}
-                </div>
-            </div>
+            <a
+                class="mobile-primary-link"
+                class:active={isActive('/edukasi')}
+                href="/edukasi"
+                aria-current={isActive('/edukasi') ? 'page' : undefined}
+                onclick={handleMobileNavigate}>Edukasi</a
+            >
+
+            <a
+                class="mobile-primary-link"
+                class:active={isActive('/riset')}
+                href="/riset"
+                aria-current={isActive('/riset') ? 'page' : undefined}
+                onclick={handleMobileNavigate}>Riset</a
+            >
 
             {#if showAcademy}
             <a

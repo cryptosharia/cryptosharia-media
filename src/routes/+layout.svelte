@@ -51,16 +51,6 @@
 			window.removeEventListener('focus', refreshWhenVisible);
 		};
 	});
-	const newsCategories = $derived(
-		data.contentCategories
-			.filter((category) => category.section === 'news')
-			.map((category) => ({ label: category.name, slug: category.slug }))
-	);
-	const educationCategories = $derived(
-		data.contentCategories
-			.filter((category) => category.section === 'education')
-			.map((category) => ({ label: category.name, slug: category.slug }))
-	);
 	let scrollProgress = $state(0);
 	let scrollFrame = 0;
 	const siteStructuredData = JSON.stringify({
@@ -106,8 +96,6 @@
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 <div class="app-shell">
 	<Header
-		newsCategories={newsCategories}
-		educationCategories={educationCategories}
 		showAcademy={academyVisibility.effectiveNavbar}
 	/>
 	<div class="page-column">
